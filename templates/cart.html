@@ -1,16 +1,14 @@
-
-<div class="filter-box">
-  &nbsp;
-
-</div>
-<div id="content" class="content-form">
-  <div class="cart-header">
-    <h1>Cart</h1>
-    <button class="btn btn-danger" onclick="clearCart()">Clear</button>
-  </div>
-<div id="cart-item-list">
-</div>
-
-</div>
-
-
+<section class="shell page"><a href="#catalog" class="back">← Collection</a><h1>Your bag<span>.</span></h1>
+{{#hasItems}}<div class="bag-layout"><div class="bag-list">
+{{#items}}<article class="bag-item">
+    {{#photo}}<img src="{{photo}}" alt="{{product.name}}">{{/photo}}
+    <div><p class="meta">{{product.subCategory}}</p><h3>{{product.name}}</h3><p>{{unitPrice}} each</p>
+    <div class="qty"><button aria-label="Decrease {{product.name}} quantity" data-quantity="{{previous}}" data-id="{{product.productId}}" {{^canDecrease}}disabled{{/canDecrease}}>−</button><span>{{quantity}}</span><button aria-label="Increase {{product.name}} quantity" data-quantity="{{next}}" data-id="{{product.productId}}" {{^canIncrease}}disabled{{/canIncrease}}>+</button></div></div>
+    <strong>{{displayLineTotal}}</strong>
+</article>{{/items}}
+<button class="text-link clear" data-action="clear-cart">Empty bag</button></div>
+<aside class="summary"><h2>Order summary</h2><div class="total"><span>Total</span><strong>{{displayTotal}}</strong></div>
+<h3>Ship to</h3>{{#ready}}<p>{{address}}<br>{{city}}, {{state}} {{zip}}</p>{{/ready}}{{^ready}}<p>Add a shipping address to place your order.</p>{{/ready}}
+<a href="#profile" class="text-link">{{#ready}}Edit shipping address{{/ready}}{{^ready}}Add shipping address{{/ready}}</a>
+<button class="button yellow" data-action="checkout" {{^ready}}disabled{{/ready}}>Place order <span aria-hidden="true">→</span></button></aside></div>{{/hasItems}}
+{{^hasItems}}<div class="empty"><h2>Your bag is empty</h2><a class="button dark" href="#catalog">Browse the collection →</a></div>{{/hasItems}}</section>

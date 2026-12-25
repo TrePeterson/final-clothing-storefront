@@ -1,27 +1,11 @@
-<div id="login-form" class="modal">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" >Login</h5>
-        <button type="button" class="btn-close" onclick="hideModalForm()" data-bs-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="form-floating mb-3">
-          <input type="text" class="form-control" id="username" placeholder="username">
-          <label for="username">Username</label>
-        </div>
-        <div class="form-floating mb-3">
-          <input type="password" class="form-control" id="password" placeholder="password">
-          <label for="password">Password</label>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" onclick="hideModalForm()">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="login()">Login</button>
-      </div>
-    </div>
-  </div>
-
-</div>
+<div class="dialog-top"><p class="eyebrow">Final Clothing</p><button type="button" class="close" data-action="close" aria-label="Close">×</button></div>
+<h2 id="modal-title">{{#register}}Create an account{{/register}}{{^register}}Sign in{{/register}}</h2>
+<form id="account-form" data-mode="{{mode}}" class="stack">
+    <label>Username<input name="username" autocomplete="username" maxlength="50" required></label>
+    <label>Password<input type="password" name="password" autocomplete="{{passwordType}}" required></label>
+    {{#register}}<label>Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>{{/register}}
+    <p class="form-error" id="account-error" role="alert"></p>
+    <button class="button dark" type="submit">{{#register}}Create account{{/register}}{{^register}}Sign in{{/register}}</button>
+</form>
+{{#register}}<button class="text-link auth-switch" data-action="login">Already registered? Sign in</button>{{/register}}
+{{^register}}<button class="text-link auth-switch" data-action="register">New here? Create an account</button>{{/register}}

@@ -1,42 +1,17 @@
-
-<div class="filter-box">
-  &nbsp;
-
-</div>
-<div id="content" class="content-form">
-  <h1>Profile</h1>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="firstName" value='{{firstName}}'>
-    <label for="firstName">First Name</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="lastName" value='{{lastName}}'>
-    <label for="lastName">Last Name</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="phone" value='{{phone}}'>
-    <label for="phone">Phone</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="email" value='{{email}}'>
-    <label for="email">Email</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="address" value='{{address}}'>
-    <label for="address">Address</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="city" value='{{city}}'>
-    <label for="city">City</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="state" value='{{state}}'>
-    <label for="state">State</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="zip" value='{{zip}}'>
-    <label for="zip">Zip</label>
-  </div>
-
-  <button class="btn btn-outline-danger" onclick="saveProfile()">Update</button>
-</div>
+<section class="shell page narrow"><a href="#catalog" class="back">← Collection</a><h1>Your profile<span>.</span></h1>
+<form id="profile-form">
+    <fieldset><legend>Contact details</legend><div class="form-grid">
+        <label>First name<input name="firstName" value="{{firstName}}" maxlength="50" autocomplete="given-name"></label>
+        <label>Last name<input name="lastName" value="{{lastName}}" maxlength="50" autocomplete="family-name"></label>
+        <label>Email<input name="email" type="email" value="{{email}}" maxlength="200" autocomplete="email"></label>
+        <label>Phone<input name="phone" type="tel" value="{{phone}}" maxlength="20" autocomplete="tel"></label>
+    </div></fieldset>
+    <fieldset><legend>Shipping address</legend><div class="form-grid">
+        <label class="full">Street address<input name="address" value="{{address}}" maxlength="100" autocomplete="street-address"></label>
+        <label>City<input name="city" value="{{city}}" maxlength="50" autocomplete="address-level2"></label>
+        <label>State or region<input name="state" value="{{state}}" maxlength="50" autocomplete="address-level1"></label>
+        <label>ZIP or postal code<input name="zip" value="{{zip}}" maxlength="20" autocomplete="postal-code"></label>
+    </div></fieldset>
+    <p class="form-error" id="profile-error" role="alert"></p>
+    <div class="actions"><button type="submit" class="button dark">Save profile</button><a href="#bag" class="text-link">View bag →</a></div>
+</form></section>

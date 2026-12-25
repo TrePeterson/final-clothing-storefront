@@ -1,69 +1,16 @@
-let templateBuilder = {};
-
-class TemplateBuilder
-{
-    build(templateName, value, target, callback)
-    {
-        axios.get(`templates/${templateName}.html`)
-            .then(response => {
-                try
-                {
-                    const template = response.data;
-                    const html = Mustache.render(template, value);
-                    document.getElementById(target).innerHTML = html;
-
-                    if(callback) callback();
-                }
-                catch(e)
-                {
-                    console.log(e);
-                }
-            })
+// Cache each template after its first load. Using a separate client for templates
+// keeps API authentication headers on API requests only.
+const templateBuilder = {
+    cache: new Map(),
+    async render(name, model = {}) {
+        if (!this.cache.has(name)) {
+            this.cache.set(name, axios.get("templates/" + name + ".html").then(response => response.data));
+        }
+        try {
+            return Mustache.render(await this.cache.get(name), model);
+        } catch (error) {
+            this.cache.delete(name);
+            throw error;
+        }
     }
-
-    clear(target)
-    {
-        document.getElementById(target).innerHTML = "";
-    }
-
-    append(templateName, value, target)
-    {
-        axios.get(`templates/${templateName}.html`)
-             .then(response => {
-                 try
-                 {
-                     const template = response.data;
-                     const html = Mustache.render(template, value);
-
-                     const element = this.createElementFromHTML(html);
-                     const parent = document.getElementById(target);
-                     parent.appendChild(element);
-
-                     if(target == "errors")
-                     {
-                         setTimeout(() => {
-                             parent.removeChild(element);
-                         }, 3000);
-                     }
-                 }
-                 catch(e)
-                 {
-                     console.log(e);
-                 }
-             })
-    }
-
-    createElementFromHTML(htmlString)
-    {
-        const div = document.createElement('div');
-        div.innerHTML = htmlString.trim();
-
-        // Change this to div.childNodes to support multiple top-level nodes.
-        return div.firstChild;
-    }
-
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    templateBuilder = new TemplateBuilder();
-});
+};
