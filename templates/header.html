@@ -1,27 +1,7 @@
-
-{{#loggedin}}
-<div id="links">
-    <img src="/images/logo.svg" alt="clothingstore logo">
-    <a href="#" onclick="loadHome()">Home</a>
-    <a href="#" onclick="editProfile()">Profile</a>
-    <a href="#" onclick="showCart()">View Cart</a>
-</div>
-
-<div>
-    Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#" onclick="userService.logout();return false;">logout</a>
-    <div class="cart" onclick="showCart()">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <div id="cart-items">0</div>
-    </div>
-</div>
-{{/loggedin}}
-{{#loggedout}}
-<div id="links">
-    <img src="/images/logo.svg" alt="clothingstore logo">
-    <a href="#" onclick="loadHome()">Home</a>
-</div>
-
-<div>
-    <a href="#"  onclick="showLoginForm();return false;">login</a>
-</div>
-{{/loggedout}}
+<a href="#shop" class="wordmark"><i class="brand-mark" aria-hidden="true"></i>Final Clothing<span>.</span></a>
+<nav aria-label="Store">
+    <a class="shop-link" href="#catalog">Shop</a>
+    {{#loggedIn}}<a href="#profile">Profile</a><button class="quiet" data-action="logout">Sign out</button>{{/loggedIn}}
+    {{^loggedIn}}<button class="quiet" data-action="login">Sign in</button>{{/loggedIn}}
+    <a class="bag-link" href="#bag">Bag <span id="bag-count">{{count}}</span></a>
+</nav>

@@ -1,20 +1,6 @@
-{{#products}}
-<div class="product">
-    <div>
-        <h4>{{name}}</h4>
-        <div class="photo">
-            <img src="./images/products/{{imageUrl}}" alt=""
-                 onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')"
-            >
-          <h4 class="price">${{price}}</h4>
-        </div>
-        <div>
-            <p>{{description}}</p>
-        </div>
-
-    </div>
-    <div class="add-button">
-        <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to Cart</button>
-    </div>
-</div>
-{{/products}}
+{{#products}}<article class="product">
+    <button type="button" class="photo" data-detail="{{productId}}" aria-label="View {{name}}">{{#photo}}<img loading="lazy" src="{{photo}}" alt="{{name}}">{{/photo}}{{^photo}}<span class="no-photo">Photo unavailable</span>{{/photo}}</button>
+    <div class="product-text"><p class="meta">{{category}}{{#subCategory}} · {{subCategory}}{{/subCategory}}</p><div class="product-label"><h3><button type="button" data-detail="{{productId}}">{{name}}</button></h3><strong>{{displayPrice}}</strong></div>
+    <button type="button" class="add" data-add="{{productId}}" {{^available}}disabled{{/available}}>{{#available}}Add to bag <span aria-hidden="true">+</span>{{/available}}{{^available}}Sold out{{/available}}</button></div>
+</article>{{/products}}
+{{^products}}<div class="empty"><h3>No matching pieces</h3><p>Try another color, category or price range.</p><button class="button dark" data-action="reset">Clear filters</button></div>{{/products}}
