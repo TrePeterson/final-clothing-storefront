@@ -79,17 +79,19 @@ async function navigate() {
             window.scrollTo(0, 0);
             return;
         }
+        let preloaded;
         if (!document.getElementById("filters")) {
-            const products = await catalog.prepare();
+            preloaded = await catalog.prepare();
             const html = await templateBuilder.render("home", catalog);
             if (!current()) return;
             main.innerHTML = html;
             const form = document.getElementById("filters");
             for (const [key, value] of Object.entries(catalog.filters)) form.elements[key].value = value;
-            await catalog.show(Object.keys(catalog.filters).length ? undefined : products);
         }
+        const showDrop = route !== "catalog";
+        await catalog.selectCollection(showDrop, preloaded);
         if (!current()) return;
-        if (route === "catalog") document.getElementById("catalog-title")?.focus();
+        if (route === "catalog" || route === "drop") document.getElementById("catalog-title")?.focus();
         else window.scrollTo(0, 0);
     } catch (error) {
         if (!current()) return;

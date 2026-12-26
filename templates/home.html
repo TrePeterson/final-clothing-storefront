@@ -1,15 +1,20 @@
-<section class="hero">
-    <div class="hero-copy">
-        <p class="eyebrow"><span class="beam"></span> The streetwear edit</p>
-        <h1>Final<br><em>Rotation.</em></h1>
-        <p class="hero-lead">Everyday tees, denim and sneakers.</p>
-        <a class="button yellow" href="#catalog">Shop the collection <span aria-hidden="true">↗</span></a>
+<section class="hero" id="shop" aria-labelledby="campaign-title">
+    <img class="campaign-art" src="images/final-fashion-campaign.webp" fetchpriority="high" alt="Vegeta gathers a golden Final Flash, framed by blue and orange manga speed lines." width="1983" height="793">
+    <div class="shell hero-inner">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="beam" aria-hidden="true"></span> Final Flash collection</p>
+            <h1 id="campaign-title">Final <em>Fashion</em></h1>
+            <p class="hero-lead">Four pieces drawn from the Dragon Ball universe.</p>
+            <a class="button flash-button" href="#drop">Shop the drop <span aria-hidden="true">↗</span></a>
+        </div>
     </div>
-    <div class="campaign"><img fetchpriority="high" src="images/final-clothing-campaign.jpg" alt="Two models wearing cobalt denim and a golden sweater against sunlit concrete"></div>
 </section>
 <section class="shell collection" id="catalog" aria-labelledby="catalog-title">
-    <div class="section-heading"><h2 id="catalog-title" tabindex="-1">The collection<span>.</span></h2><span id="product-count" aria-live="polite"></span></div>
-    <form id="filters" class="filters" aria-label="Filter the collection">
+    <div class="section-heading" id="drop">
+        <div><h2 id="catalog-title" tabindex="-1">The anime drop</h2><span id="product-count" aria-live="polite"></span></div>
+        <a id="collection-switch" class="collection-link" href="#catalog">Shop all clothing <span aria-hidden="true">↗</span></a>
+    </div>
+    <form id="filters" class="filters" aria-label="Filter the collection" hidden>
         <label>Category<select name="cat" aria-label="Category"><option value="">All categories</option>{{#categories}}<option value="{{categoryId}}">{{name}}</option>{{/categories}}</select></label>
         <label>Color<select name="subCategory" aria-label="Color"><option value="">All colors</option>{{#colors}}<option>{{.}}</option>{{/colors}}</select></label>
         <label>Min price ($)<input type="number" step="0.01" min="0" name="minPrice" placeholder="Any"></label>
@@ -19,4 +24,3 @@
     </form>
     <div id="content" class="products" aria-label="Products"></div>
 </section>
-

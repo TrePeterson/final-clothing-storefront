@@ -3,4 +3,4 @@
     <div class="product-text"><p class="meta">{{category}}{{#subCategory}} · {{subCategory}}{{/subCategory}}</p><div class="product-label"><h3><button type="button" data-detail="{{productId}}">{{name}}</button></h3><strong>{{displayPrice}}</strong></div>
     <button type="button" class="add" data-add="{{productId}}" {{^available}}disabled{{/available}}>{{#available}}Add to bag <span aria-hidden="true">+</span>{{/available}}{{^available}}Sold out{{/available}}</button></div>
 </article>{{/products}}
-{{^products}}<div class="empty"><h3>No matching pieces</h3><p>Try another color, category or price range.</p><button class="button dark" data-action="reset">Clear filters</button></div>{{/products}}
+{{^products}}<div class="empty">{{#showDrop}}<h3>The drop is currently unavailable</h3><a class="button dark" href="#catalog">Browse all clothing</a>{{/showDrop}}{{^showDrop}}<h3>No matching pieces</h3><p>Try another color, category or price range.</p><button class="button dark" data-action="reset">Clear filters</button>{{/showDrop}}</div>{{/products}}

@@ -1,6 +1,6 @@
 # Final Clothing storefront
 
-Final Clothing is a streetwear shop backed by the [Spring Boot capstone API](https://github.com/TrePeterson/final-clothing-api). Shoppers can browse clothing, filter by category, color and price, inspect an item, create an account and place an order.
+Final Fashion is the four-piece Dragon Ball fan collection. The black, royal blue, orange, white and gold from the Potara Fusion Ledger carry through the storefront and checkout. Final Clothing is backed by the [Spring Boot capstone API](https://github.com/TrePeterson/final-clothing-api). Shoppers can browse clothing, filter by category, color and price, inspect an item, create an account and place an order.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ Final Clothing is a streetwear shop backed by the [Spring Boot capstone API](htt
 
 ## Try the shopping flow
 
-1. Open **Shop the collection**, choose a category and a color, then select **Apply filters**.
+1. Choose **Shop the drop** for the four anime pieces, or **Shop all clothing** to filter the full catalog by category, color or price.
 2. Select a product photo for details. Choose **Add to bag** and sign in or create an account.
 3. Open **Bag**, change the quantity, then use the shipping-address link to save an address in your profile.
 4. Return to **Bag** and choose **Place order**. The confirmation shows the order number and total. The bag is empty on the next visit.

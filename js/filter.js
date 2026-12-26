@@ -1,3 +1,10 @@
+// The campaign uses stable asset names so it also works on an upgraded store
+// whose existing products already use the seed IDs.
+const campaignImages = [
+    "final-flash-tee.webp", "potara-fusion-hoodie.webp",
+    "capsule-courier-jacket.webp", "shenron-high-tops.webp"
+];
+
 const catalog = {
     categories: [], colors: [], products: [], filters: {}, request: 0,
     async prepare() {
@@ -6,15 +13,30 @@ const catalog = {
         this.colors = [...new Set(products.map(product => product.subCategory).filter(Boolean))].sort();
         return products;
     },
+    async selectCollection(showDrop, preloaded) {
+        this.showDrop = showDrop;
+        const filters = document.getElementById("filters");
+        filters.hidden = showDrop;
+        document.getElementById("catalog-title").textContent = showDrop ? "The anime drop" : "All clothing";
+        const link = document.getElementById("collection-switch");
+        link.href = showDrop ? "#catalog" : "#drop";
+        link.firstChild.textContent = showDrop ? "Shop all clothing " : "Shop the anime drop ";
+        const usePreloaded = showDrop || !Object.keys(this.filters).length;
+        await this.show(usePreloaded ? preloaded : undefined);
+    },
     async show(preloaded) {
         const sequence = ++this.request;
         const container = document.getElementById("content");
         if (!container) return;
         container.setAttribute("aria-busy", "true");
         try {
-            const records = preloaded || await productService.search(this.filters);
+            const showDrop = this.showDrop;
+            let records = preloaded || await productService.search(showDrop ? {} : this.filters);
+            if (showDrop) {
+                records = campaignImages.flatMap(image => records.filter(item => item.imageUrl === image));
+            }
             const products = records.map(product => productService.present(product, this.categories));
-            const html = await templateBuilder.render("product", {products});
+            const html = await templateBuilder.render("product", {products, showDrop});
             if (sequence !== this.request || !container.isConnected) return;
             this.products = products;
             container.innerHTML = html;
