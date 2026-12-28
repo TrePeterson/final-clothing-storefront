@@ -1,4 +1,5 @@
 <div class="dialog-top"><p class="eyebrow">Product details</p><button type="button" class="close" data-action="close" aria-label="Close">×</button></div>
 {{#photo}}<img class="detail-photo" src="{{photo}}" alt="{{name}}">{{/photo}}
 <p class="meta">{{category}}{{#subCategory}} · {{subCategory}}{{/subCategory}}</p><h2 id="modal-title">{{name}}</h2>
-<p>{{description}}</p><div class="detail-bottom"><strong>{{displayPrice}}</strong><button class="button dark" type="button" data-add="{{productId}}" {{^available}}disabled{{/available}}>{{#available}}Add to bag{{/available}}{{^available}}Sold out{{/available}}</button></div>
+<p>{{description}}</p>{{#available}}<p class="stock-count">{{stock}} in stock</p>{{/available}}
+<div class="detail-bottom"><strong>{{displayPrice}}</strong><button class="button dark" type="button" data-add="{{productId}}" {{^available}}disabled{{/available}}>{{#available}}Add to bag{{/available}}{{^available}}Sold out{{/available}}</button></div>

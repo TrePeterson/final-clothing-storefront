@@ -24,6 +24,7 @@ const userService = {
     logout() {
         delete api.defaults.headers.common.Authorization;
         sessionStorage.removeItem(this.storageKey);
+        sessionStorage.removeItem(this.storageKey + ":receipt");
         this.user = null;
     }
 };

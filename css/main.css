@@ -41,6 +41,7 @@ nav a:hover, .quiet:hover, .back:hover, .text-link:hover { text-decoration: unde
 .hero { position: relative; isolation: isolate; overflow: hidden; background: #080b12; border-bottom: 3px solid var(--royal); }
 .campaign-art { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 79%; height: 100%; object-fit: cover; object-position: 58% 45%; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#080b12 3%,#080b12 18%,rgba(8,11,18,.97) 24%,rgba(8,11,18,.62) 36%,transparent 53%); }
+.hero::after { content: ""; position: absolute; bottom: 0; left: 0; width: 42%; height: 4px; background: linear-gradient(90deg,var(--royal) 45%,var(--orange) 45%,var(--gold)); transform: skewX(-36deg); pointer-events: none; }
 .hero-inner { min-height: clamp(390px,34vw,560px); display: flex; align-items: center; }
 .hero-copy { padding: 40px 0 47px; display: flex; flex-direction: column; align-items: flex-start; }
 .eyebrow, .meta { text-transform: uppercase; font-size: .7rem; letter-spacing: .13em; font-weight: 750; }
@@ -78,6 +79,9 @@ input, select { min-width: 0; padding: 10px 13px; border: 1px solid #456083; bor
 .text-link, .back { text-underline-offset: 4px; text-decoration: underline; }
 .filters .text-link { align-self: flex-end; margin: 0 0 11px 4px; }
 .products { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 28px 18px; }
+.product { display: flex; flex-direction: column; border: 1px solid var(--line); background: linear-gradient(135deg,#152138,#0e1522 75%); }
+.product:focus-within { border-color: var(--gold); }
+.product-text { display: flex; flex-direction: column; flex: 1; padding: 0 clamp(10px,1.2vw,20px) clamp(12px,1.2vw,20px); }
 .photo { display: grid; width: 100%; background: #efefed; aspect-ratio: 1; border: 0; padding: 0; place-items: center; overflow: hidden; }
 .photo img { width: 100%; height: 100%; object-fit: contain;  transition: transform .22s ease; }
 .photo:hover img { transform: scale(1.035); }
@@ -87,8 +91,13 @@ input, select { min-width: 0; padding: 10px 13px; border: 1px solid #456083; bor
 h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
 .product-label button { text-align: left; font-weight: 730; }
 .product-label strong { white-space: nowrap; font-size: .94rem; }
-.add { display: flex; justify-content: space-between; width: 100%; border: 0; border-bottom: 1px solid var(--line); color: var(--orange); background: transparent; padding: 12px 0; font-size: .84rem; font-weight: 730; }
-.add:hover { border-color: var(--orange); }
+.stock-count { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.stock-count::before { content: ""; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+.add { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 42px; margin-top: auto; border: 1px solid #475c7a; color: var(--ink); background: #101a2b; padding: 9px 12px; font-size: .84rem; font-weight: 730; }
+.add span { color: var(--orange); font-size: 1.2rem; }
+.add:hover:enabled, .add:focus-visible { background: var(--orange); border-color: var(--orange); color: var(--paper); }
+.add:hover:enabled span, .add:focus-visible span { color: inherit; }
+.product:has(.add:disabled) .add { margin-top: 12px; }
 footer { background: #101a2b; color: #fff; }
 .foot { min-height: 95px; }
 .foot .wordmark > span { color: var(--gold); }
@@ -117,6 +126,29 @@ legend { font-size: 1.2rem; font-weight: 750; margin-bottom: 16px; }
 .summary .button { width: 100%; margin-top: 25px; }
 .total { padding: 12px 0 18px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
 .summary p { line-height: 1.5; }
+.receipt-page { max-width: 960px; padding-block: clamp(30px,6vw,90px); }
+.receipt { display: grid; grid-template-columns: 2fr 3fr; }
+.receipt-cover { display: flex; align-items: flex-end; min-height: 350px; border: 1px solid var(--line); background: linear-gradient(0deg,#0d1628 2%,rgba(9,16,32,.92) 27%,transparent 78%),url("../images/final-fashion-campaign.webp") 61% 40% / cover; }
+.receipt-intro { padding: clamp(22px,3vw,45px); }
+.receipt-intro .eyebrow { color: var(--gold); }
+.receipt-cover h1 { margin: 0; font: italic clamp(58px,6vw,94px)/.95 var(--display); text-transform: uppercase; }
+.receipt-cover h1:focus { outline: none; }
+.receipt-paper { position: relative; color: #152138; background: #f6f1e7; padding: clamp(20px,3.5vw,48px); border-left: 2px dashed #9b9488; color-scheme: light; }
+.receipt-paper::after { content: ""; position: absolute; height: 7px; inset: auto 0 -7px; background: linear-gradient(135deg,#f6f1e7 25%,transparent 25%) 0 0 / 14px 14px,linear-gradient(225deg,#f6f1e7 25%,transparent 25%) 0 0 / 14px 14px; }
+.receipt-number, .receipt-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.receipt-number p { margin: 0 0 3px; font-size: .76rem; text-transform: uppercase; letter-spacing: .12em; }
+.receipt-number strong { font: bold clamp(27px,3vw,42px)/1.1 ui-monospace,monospace; }
+.receipt-number button { color: #244775; min-height: 44px; }
+.receipt-lines { margin: 25px 0 16px; padding: 0; list-style: none; border-block: 1px dashed #a6a096; }
+.receipt-lines li { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 14px 0; }
+.receipt-lines li + li { border-top: 1px solid #dbd5c9; }
+.receipt-lines li > div { grid-column: 2; }
+.receipt-lines img { width: 52px; height: 60px; object-fit: cover; }
+.receipt-lines small { display: block; color: #4c5766; margin-top: 4px; }
+.receipt-total strong { font-size: 1.6rem; letter-spacing: -.04em; }
+.receipt-shipping { margin: 22px 0; font-size: .86rem; }
+.receipt-shipping p { margin: 4px 0; line-height: 1.45; }
+.receipt-paper :focus-visible { outline-color: #244f98; }
 dialog { color: var(--ink); background: var(--paper); border: 0; width: min(440px,calc(100% - 30px)); max-height: 90vh; padding: 25px; }
 dialog::backdrop { background: #111423b5; }
 .dialog-top { margin-bottom: 16px; }
@@ -147,6 +179,11 @@ dialog::backdrop { background: #111423b5; }
     .product-label { display: grid; gap: 4px; }
     .page { padding: 25px 0 40px; }
     .bag-layout { grid-template-columns: 1fr; }
+    .receipt { grid-template-columns: 1fr; }
+    .receipt-cover { min-height: 165px; background-position: center,65% 36%; }
+    .receipt-intro { padding: 20px; }
+    .receipt-cover h1 { font-size: 47px; }
+    .receipt-paper { border-left: none; border-top: 2px dashed #9b9488; }
     .bag-item { grid-template-columns: 65px 1fr auto; gap: 9px; }
     .bag-item img { width: 65px; height: 80px; }
     .form-grid { grid-template-columns: 1fr; }

@@ -14,6 +14,20 @@ const cartService = {
     async checkout() {
         return (await api.post("/orders")).data;
     },
+    receipt(order) {
+        return {
+            orderId: order.orderId,
+            address: order.address, city: order.city, state: order.state, zip: order.zip,
+            displayTotal: money.format(order.total),
+            items: order.lineItems.map(line => ({
+                name: line.product.name,
+                photo: productService.photo(line.product.imageUrl),
+                quantity: line.quantity,
+                unitPrice: money.format(line.salesPrice),
+                lineTotal: money.format(line.lineTotal)
+            }))
+        };
+    },
     present(cart, profile) {
         const items = Object.values(cart.items || {}).map(item => ({
             ...item,

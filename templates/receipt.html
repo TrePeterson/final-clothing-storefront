@@ -1,0 +1,26 @@
+<section class="shell page receipt-page" aria-labelledby="receipt-title">
+    <div class="receipt">
+        <div class="receipt-cover">
+            <div class="receipt-intro">
+                <p class="eyebrow"><span class="beam" aria-hidden="true"></span> Final Clothing</p>
+                <h1 id="receipt-title" tabindex="-1">Order placed<span>.</span></h1>
+            </div>
+        </div>
+        <div class="receipt-paper">
+            <div class="receipt-number">
+                <div><p>Order number</p><strong>#{{orderId}}</strong></div>
+                <button class="text-link" type="button" data-action="copy-order" data-order="{{orderId}}">Copy number</button>
+            </div>
+            <ul class="receipt-lines" aria-label="Items purchased">
+                {{#items}}<li>
+                    {{#photo}}<img src="{{photo}}" alt="" width="58" height="64">{{/photo}}
+                    <div><strong>{{name}}</strong><small>Qty {{quantity}} · {{unitPrice}} each</small></div>
+                    <b>{{lineTotal}}</b>
+                </li>{{/items}}
+            </ul>
+            <div class="receipt-total"><span>Order total</span><strong>{{displayTotal}}</strong></div>
+            <div class="receipt-shipping"><strong>Ship to</strong><p>{{address}}<br>{{city}}, {{state}} {{zip}}</p></div>
+            <a class="button flash-button" href="#catalog">Continue shopping <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</section>

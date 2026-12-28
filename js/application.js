@@ -5,6 +5,7 @@ let bagCount = 0;
 let pendingProduct;
 let noticeTimer;
 let busy = false;
+let lastReceipt;
 
 async function header() {
     document.getElementById("header-user").innerHTML = await templateBuilder.render("header", {loggedIn: !!userService.user, count: bagCount});
@@ -59,6 +60,23 @@ async function navigate() {
     if (route === "main") { main.focus(); return; }
     if (modal.open) modal.close();
     try {
+        if (route === "receipt" && userService.user) {
+            const saved = lastReceipt || JSON.parse(sessionStorage.getItem(userService.storageKey + ":receipt"));
+            if (saved?.username === userService.user.username) {
+                const receipt = saved.receipt;
+                try {
+                    const html = await templateBuilder.render("receipt", receipt);
+                    if (!current()) return;
+                    main.innerHTML = html;
+                    document.getElementById("receipt-title").focus();
+                } catch {
+                    if (!current()) return;
+                    panel("Order placed.", "Order #" + receipt.orderId + " · " + receipt.displayTotal, "Continue shopping", "#catalog");
+                }
+                window.scrollTo(0, 0);
+                return;
+            }
+        }
         if (route === "bag" || route === "profile") {
             if (!userService.user) {
                 panel(route === "bag" ? "Your bag." : "Your profile.", "Sign in to see your account.", "Browse the collection", "#catalog");
@@ -136,7 +154,7 @@ async function handleAction(button) {
         case "close": pendingProduct = undefined; modal.close(); break;
         case "login": case "register": await showAccount(button.dataset.action); break;
         case "logout":
-            userService.logout(); pendingProduct = undefined; updateBag({}); await header();
+            userService.logout(); lastReceipt = undefined; pendingProduct = undefined; updateBag({}); await header();
             if (location.hash !== "#shop") location.hash = "shop"; else await navigate();
             notify("Signed out."); break;
         case "reset": document.getElementById("filters").reset(); break;
@@ -148,10 +166,22 @@ async function handleAction(button) {
             break;
         case "checkout": {
             const order = await cartService.checkout();
+            lastReceipt = {username: userService.user.username, receipt: cartService.receipt(order)};
+            try {
+                sessionStorage.setItem(userService.storageKey + ":receipt", JSON.stringify(lastReceipt));
+            } catch { /* The current page can still display the completed order. */ }
             history.replaceState(null, "", "#receipt");
             updateBag({});
-            panel("Order placed.", "Order #" + order.orderId + " · " + money.format(order.total) + " · Shipping to " + order.address + ", " + order.city + ".", "Continue shopping", "#catalog");
-            window.scrollTo(0, 0);
+            await navigate();
+            break;
+        }
+        case "copy-order": {
+            try {
+                await navigator.clipboard.writeText(button.dataset.order);
+                notify("Order number copied.");
+            } catch {
+                notify("Your order number is #" + button.dataset.order + ".");
+            }
             break;
         }
     }
