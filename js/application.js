@@ -247,17 +247,53 @@ document.addEventListener("submit", async event => {
     }
 });
 
-// The store replaces its product grid when a shopper filters it. Listen on
-// main so newly displayed cards get the same pointer highlight.
-const cardHover = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+// Measure the stationary control and tilt its inner face, so the hit area stays
+// put while the shopper moves the mouse toward an edge.
+const panelMotion = matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+let hoveredPanel;
+let panelFrame = 0;
+let panelPointerX = 0;
+let panelPointerY = 0;
+
+function releasePanel() {
+    if (!hoveredPanel) return;
+    cancelAnimationFrame(panelFrame);
+    panelFrame = 0;
+    hoveredPanel.removeAttribute("data-panel-active");
+    for (const key of ["--tilt-x", "--tilt-y", "--light-x", "--light-y"]) hoveredPanel.style.removeProperty(key);
+    hoveredPanel = null;
+}
+
+function aimPanel() {
+    panelFrame = 0;
+    const bounds = hoveredPanel.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) { releasePanel(); return; }
+    const x = Math.max(0, Math.min(1, (panelPointerX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (panelPointerY - bounds.top) / bounds.height));
+    hoveredPanel.style.setProperty("--tilt-x", ((.5 - y) * 16).toFixed(2) + "deg");
+    hoveredPanel.style.setProperty("--tilt-y", ((x - .5) * 18).toFixed(2) + "deg");
+    hoveredPanel.style.setProperty("--light-x", (x * 100).toFixed(1) + "%");
+    hoveredPanel.style.setProperty("--light-y", (y * 100).toFixed(1) + "%");
+    hoveredPanel.setAttribute("data-panel-active", "");
+}
+
 main.addEventListener("pointermove", event => {
-    if (!cardHover.matches) return;
-    const card = event.target.closest(".product");
-    if (!card) return;
-    const bounds = card.getBoundingClientRect();
-    card.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
-    card.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+    if (!panelMotion.matches || event.pointerType !== "mouse" || event.buttons) { releasePanel(); return; }
+    const panel = event.target.closest(".product, .drop-card");
+    if (panel !== hoveredPanel) { releasePanel(); hoveredPanel = panel; }
+    if (!panel) return;
+    panelPointerX = event.clientX;
+    panelPointerY = event.clientY;
+    if (!panelFrame) panelFrame = requestAnimationFrame(aimPanel);
+}, {passive: true});
+main.addEventListener("pointerout", event => {
+    if (hoveredPanel && !hoveredPanel.contains(event.relatedTarget)) releasePanel();
 });
+main.addEventListener("pointerdown", releasePanel);
+document.addEventListener("keydown", releasePanel);
+document.addEventListener("scroll", releasePanel, {capture: true, passive: true});
+window.addEventListener("blur", releasePanel);
+panelMotion.addEventListener("change", releasePanel);
 
 document.addEventListener("reset", event => {
     if (event.target.id !== "filters") return;

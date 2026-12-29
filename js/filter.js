@@ -2,7 +2,10 @@
 // whose existing products already use the seed IDs.
 const campaignImages = [
     "final-flash-tee.webp", "potara-fusion-hoodie.webp",
-    "capsule-courier-jacket.webp", "shenron-high-tops.webp"
+    "capsule-courier-jacket.webp", "shenron-high-tops.webp",
+    "majin-beanie.webp", "shinobi-gloves.webp", "saiyan-crew-socks.webp", "gojo-satoru-tee.webp",
+    "akatsuki-cloud-tee.webp", "majin-vegeta-tee.webp", "claws-of-calamity-gloves.webp", "majin-crew-socks.webp",
+    "death-note-tee.webp", "l-tee.webp", "death-note-beanie.webp", "death-note-notebook.webp"
 ];
 
 const catalog = {

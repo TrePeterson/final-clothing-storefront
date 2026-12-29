@@ -2,7 +2,7 @@
     <div class="drop-stage">
         <div class="drop-deck">
             {{#products}}<button type="button" class="drop-card" tabindex="-1" aria-label="{{name}}">
-                {{#photo}}<img src="{{photo}}" alt="" draggable="false">{{/photo}}{{^photo}}<span class="no-photo">Photo unavailable</span>{{/photo}}
+                <span class="drop-card-face">{{#photo}}<img src="{{photo}}" alt="" draggable="false">{{/photo}}{{^photo}}<span class="no-photo">Photo unavailable</span>{{/photo}}</span>
             </button>{{/products}}
         </div>
         {{#canBrowse}}<button type="button" class="drop-arrow previous" aria-label="Previous piece">←</button>

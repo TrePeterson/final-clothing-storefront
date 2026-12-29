@@ -1,7 +1,10 @@
 {{#products}}<article class="product">
+    <div class="product-panel">
     <button type="button" class="photo" data-detail="{{productId}}" aria-label="View {{name}}">{{#photo}}<img loading="lazy" src="{{photo}}" alt="{{name}}">{{/photo}}{{^photo}}<span class="no-photo">Photo unavailable</span>{{/photo}}<span aria-hidden="true" class="photo-open">↗</span></button>
     <div class="product-text"><p class="meta">{{category}}{{#subCategory}} · {{subCategory}}{{/subCategory}}</p><div class="product-label"><h3><button type="button" data-detail="{{productId}}">{{name}}</button></h3><strong>{{displayPrice}}</strong></div>
+    {{#description}}<p class="product-description">{{description}}</p>{{/description}}
     {{#available}}<p class="stock-count">{{stock}} in stock</p>{{/available}}
     <button type="button" class="add" data-add="{{productId}}" {{^available}}disabled{{/available}}>{{#available}}Add to bag <span aria-hidden="true">+</span>{{/available}}{{^available}}Sold out{{/available}}</button></div>
+    </div>
 </article>{{/products}}
 {{^products}}<div class="empty">{{#showDrop}}<h3>The drop is currently unavailable</h3><a class="button dark" href="#catalog">Browse all clothing</a>{{/showDrop}}{{^showDrop}}<h3>No matching pieces</h3><p>Try another color, category or price range.</p><button class="button dark" data-action="reset">Clear filters</button>{{/showDrop}}</div>{{/products}}

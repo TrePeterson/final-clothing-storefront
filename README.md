@@ -1,6 +1,6 @@
 # Final Clothing storefront
 
-Final Fashion is the four-piece Dragon Ball fan collection. The black, royal blue, orange, white and gold from the Potara Fusion Ledger carry through the storefront and checkout. Final Clothing is backed by the [Spring Boot capstone API](https://github.com/TrePeterson/final-clothing-api). Shoppers can browse clothing, filter by category, color and price, inspect an item, create an account and place an order.
+Final Fashion brings 16 anime-inspired pieces into the Final Clothing shop, from the Final Flash Graphic Tee to the Death Note Notebook. The black, royal blue, orange, white and gold from the Potara Fusion Ledger carry through the storefront and checkout. Final Clothing is backed by the [Spring Boot capstone API](https://github.com/TrePeterson/final-clothing-api). Shoppers can browse clothing and accessories, filter by category, color and price, inspect an item, create an account and place an order.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ The API handles inventory, prices, user-specific bags and order creation. The cl
 
 ![Final Clothing collection](docs/storefront.jpg)
 
-![Anime Drop carousel with the Final Flash tee selected](docs/anime-drop.jpg)
+![Anime Drop carousel with the Gojo Satoru Tee selected](docs/anime-drop.jpg)
 
 ![Shopping bag with shipping address and order total](docs/checkout.jpg)
 
