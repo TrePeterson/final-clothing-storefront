@@ -10,8 +10,8 @@ Final Fashion is the four-piece Dragon Ball fan collection. The black, royal blu
 
 ## Try the shopping flow
 
-1. Choose **Shop the drop** for the four anime pieces, or **Shop all clothing** to filter the full catalog by category, color or price.
-2. Select a product photo for details. Choose **Add to bag** and sign in or create an account.
+1. Choose **Shop the drop** to browse the anime pieces. Swipe, drag, use the arrows, or select a side card to bring a piece forward. **Shop all clothing** opens the full catalog with category, color and price filters.
+2. Select the center photo to see the featured piece’s details. Choose **Add to bag** and sign in or create an account.
 3. Open **Bag**, change the quantity, then use the shipping-address link to save an address in your profile.
 4. Return to **Bag** and choose **Place order**. The receipt shows what you bought, the quantity, and the total. Use **Copy number** to copy the order number.
 5. For a demo, note the tee’s stock before buying one. After checkout, return to the collection and compare its updated count with the same product’s `stock` in Insomnia (`GET /products`).
@@ -19,6 +19,8 @@ Final Fashion is the four-piece Dragon Ball fan collection. The black, royal blu
 The API handles inventory, prices, user-specific bags and order creation. The client stores the session token in the current browser tab.
 
 ![Final Clothing collection](docs/storefront.jpg)
+
+![Anime Drop carousel with the Final Flash tee selected](docs/anime-drop.jpg)
 
 ![Shopping bag with shipping address and order total](docs/checkout.jpg)
 

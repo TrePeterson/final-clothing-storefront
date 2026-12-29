@@ -36,10 +36,14 @@ const catalog = {
                 records = campaignImages.flatMap(image => records.filter(item => item.imageUrl === image));
             }
             const products = records.map(product => productService.present(product, this.categories));
-            const html = await templateBuilder.render("product", {products, showDrop});
+            const useCarousel = showDrop && products.length > 0;
+            const html = await templateBuilder.render(useCarousel ? "anime-drop" : "product", {
+                products, showDrop, canBrowse: products.length > 1
+            });
             if (sequence !== this.request || !container.isConnected) return;
             this.products = products;
             container.innerHTML = html;
+            if (useCarousel) mountAnimeDrop(container.firstElementChild, products);
             document.getElementById("product-count").textContent = products.length + (products.length === 1 ? " piece" : " pieces");
         } finally {
             if (sequence === this.request) container.removeAttribute("aria-busy");

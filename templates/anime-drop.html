@@ -1,0 +1,20 @@
+<div class="drop-carousel" data-drop-carousel role="region" aria-roledescription="carousel" aria-label="Anime drop pieces">
+    <div class="drop-stage">
+        <div class="drop-deck">
+            {{#products}}<button type="button" class="drop-card" tabindex="-1" aria-label="{{name}}">
+                {{#photo}}<img src="{{photo}}" alt="" draggable="false">{{/photo}}{{^photo}}<span class="no-photo">Photo unavailable</span>{{/photo}}
+            </button>{{/products}}
+        </div>
+        {{#canBrowse}}<button type="button" class="drop-arrow previous" aria-label="Previous piece">←</button>
+        <button type="button" class="drop-arrow next" aria-label="Next piece">→</button>{{/canBrowse}}
+    </div>
+    <div class="drop-caption">
+        <div class="drop-info">
+            <p class="meta drop-meta"></p>
+            <h3><button type="button" class="drop-name"></button></h3>
+            <div class="drop-price-stock"><strong class="drop-price"></strong><span class="stock-count"></span></div>
+        </div>
+        <button type="button" class="button flash-button drop-add"></button>
+    </div>
+    <span class="drop-announcement" aria-live="polite" aria-atomic="true"></span>
+</div>
