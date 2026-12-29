@@ -184,21 +184,29 @@ dialog::backdrop { background: #060b17bd; backdrop-filter: blur(5px); }
 .sound-toggle[aria-pressed="false"] { color: var(--muted); }
 .sound-toggle[aria-pressed="true"] .sound-off, .sound-toggle[aria-pressed="false"] .sound-on { display: none; }
 #cursor-bubble {
-    position: fixed; left: 0; top: 0; width: 32px; height: 32px; margin: -16px 0 0 -16px;
-    z-index: 20; pointer-events: none; user-select: none;
+    position: fixed; left: 0; top: 0; width: 34px; height: 34px; z-index: 20;
+    pointer-events: none; user-select: none; border-radius: 999px;
+    border: 1px solid rgba(255,204,117,.76);
+    box-shadow: 0 0 0 1px #16203a66, 0 0 9px #ffaf5338, inset 0 0 6px #9abaff21;
+    will-change: transform;
 }
-#cursor-bubble::before, .cursor-ripple { position: absolute; inset: 0; border-radius: 50%; }
-#cursor-bubble::before {
-    content: ""; border: 1.5px solid #ffe1a1;
-    background: radial-gradient(ellipse at 29% 18%,#fff9 0 4%,transparent 13%),
-        radial-gradient(circle at 65% 74%,transparent 46%,#92bfff42 80%,#ffe7af57);
-    box-shadow: 0 0 0 1px #34200caa, 0 0 9px #ffa64d80, inset 0 -2px 4px #849dff70;
-    transition: transform .12s ease-out;
+#cursor-bubble.over-control {
+    border-color: #ffd48ac7;
+    box-shadow: 0 0 0 1px #17223b60, 0 0 13px #ffaa5138, inset 0 0 9px #ffba611e;
 }
-#cursor-bubble.over-control::before { transform: scale(1.2); }
-.cursor-ripple { border: 2px solid #ffd56a; box-shadow: 0 0 6px #ffb45e; opacity: 0; }
+.cursor-ripple {
+    position: fixed; z-index: 21; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    border: 1px solid var(--gold); border-radius: 50%; box-shadow: 0 0 5px #ffb45e70;
+    pointer-events: none; opacity: 0;
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html, a[href], button:enabled, select:enabled, summary, dialog::backdrop {
+        cursor: url("../images/flash-pointer.png") 10 11, auto;
+    }
+    input:not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"] { cursor: text; }
+}
 @media (prefers-reduced-motion: reduce), (any-hover: none) {
-    #cursor-bubble { display: none; }
+    #cursor-bubble, .cursor-ripple { display: none; }
 }
 .detail-photo, .bag-item img, .receipt-lines img { border-radius: 14px; }
 .qty, .qty button, .toast { border-radius: var(--pill); }
