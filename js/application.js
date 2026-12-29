@@ -247,6 +247,18 @@ document.addEventListener("submit", async event => {
     }
 });
 
+// The store replaces its product grid when a shopper filters it. Listen on
+// main so newly displayed cards get the same pointer highlight.
+const cardHover = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+main.addEventListener("pointermove", event => {
+    if (!cardHover.matches) return;
+    const card = event.target.closest(".product");
+    if (!card) return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+    card.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+});
+
 document.addEventListener("reset", event => {
     if (event.target.id !== "filters") return;
     catalog.filters = {};
