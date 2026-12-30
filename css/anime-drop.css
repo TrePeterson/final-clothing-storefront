@@ -18,17 +18,25 @@
     mask-image: linear-gradient(transparent, black);
 }
 .drop-deck {
+    --spacing: .74;
     position: relative; overflow: hidden; height: calc(var(--card) + 66px);
     touch-action: pan-y pinch-zoom; user-select: none; perspective: 1100px;
 }
 .drop-card {
-    --shift: 0%; --scale: 1; --turn: 0deg; --dim: 1;
+    --offset: 0; --distance: 0;
+    --near: clamp(-1, var(--offset), 1);
+    --inner: min(1, var(--distance));
+    --outer: calc(var(--distance) - var(--inner));
+    --shift: calc(var(--near) * var(--spacing) * 100% + (var(--offset) - var(--near)) * 53%);
+    --turn: calc(var(--near) * -13deg + (var(--offset) - var(--near)) * -4deg);
+    --scale: calc(1 - var(--inner) * .2 - var(--outer) * .17);
     position: absolute; left: 50%; top: 50%; width: var(--card); aspect-ratio: 1;
     display: grid; place-items: stretch; padding: 0; border-radius: 20px;
     color: var(--paper); background: transparent; border: 0;
-    transform: translate(-50%, -50%) translateX(calc(var(--shift) + var(--pull, 0px))) rotateY(var(--turn)) scale(var(--scale));
-    filter: brightness(var(--dim));
-    transition: transform 360ms cubic-bezier(.2,.75,.2,1), filter 260ms, opacity 180ms;
+    transform: translate(-50%, -50%) translateX(var(--shift)) rotateY(var(--turn)) scale(var(--scale));
+    z-index: calc(100 - var(--distance) * 30);
+    filter: brightness(calc(1 - var(--inner) * .28 - var(--outer) * .2));
+    opacity: clamp(0, calc((var(--edge) - var(--distance)) * 2), 1);
 }
 .drop-card-face {
     position: relative; display: grid; place-items: center; width: 100%; height: 100%;
@@ -36,16 +44,13 @@
     background: #e5dfd6; box-shadow: 0 12px 30px #03071180;
 }
 .drop-card img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-.drop-card[data-slot="0"] { z-index: 3; }
-.drop-card[data-slot="0"] .drop-card-face { border-color: var(--gold); box-shadow: 0 14px 34px #01081499, 0 0 20px #ffbf681c; }
-.drop-card[data-slot="-1"], .drop-card[data-slot="1"] { --scale: .8; --dim: .72; z-index: 2; }
-.drop-card[data-slot="-1"] { --shift: -74%; --turn: 13deg; }
-.drop-card[data-slot="1"] { --shift: 74%; --turn: -13deg; }
-.drop-card[data-slot="-2"], .drop-card[data-slot="2"] { --scale: .63; --dim: .52; z-index: 1; }
-.drop-card[data-slot="-2"] { --shift: -127%; --turn: 17deg; }
-.drop-card[data-slot="2"] { --shift: 127%; --turn: -17deg; }
-.drop-card[data-slot="away"] { opacity: 0; pointer-events: none; --scale: .55; }
-.drop-deck.dragging .drop-card { transition: none; }
+.drop-card[aria-current="true"] .drop-card-face { border-color: var(--gold); box-shadow: 0 14px 34px #01081499, 0 0 20px #ffbf681c; }
+.drop-card[data-slot="away"] { visibility: hidden; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+    .drop-deck:has(.drop-card:nth-child(2)):not(.dragging),
+    .drop-deck:has(.drop-card:nth-child(2)):not(.dragging) .drop-card { cursor: grab; }
+}
+.drop-deck.dragging, .drop-deck.dragging .drop-card { cursor: grabbing; }
 .drop-arrow {
     position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
     width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
@@ -69,11 +74,7 @@
 @media (max-width: 620px) {
     .drop-stage { --card: clamp(144px, 43vw, 218px); }
     .drop-card { border-radius: 15px; }
-    .drop-card[data-slot="-1"] { --shift: -66%; }
-    .drop-card[data-slot="1"] { --shift: 66%; }
+    .drop-deck { --spacing: .66; }
     .drop-caption { flex-wrap: wrap; }
     .drop-add { padding: 10px 18px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .drop-card { transition: none; }
 }

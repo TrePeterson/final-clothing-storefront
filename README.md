@@ -10,7 +10,7 @@ Final Fashion brings 16 anime-inspired pieces into the Final Clothing shop, from
 
 ## Try the shopping flow
 
-1. Choose **Shop the drop** to browse the anime pieces. Swipe, drag, use the arrows, or select a side card to bring a piece forward. **Shop all clothing** opens the full catalog with category, color and price filters.
+1. Choose **Shop the drop** to browse the anime pieces. Drag or swipe through several cards in one motion. The name and price follow the center card. Let go to settle on it, or select a side card to bring it forward. The arrows also move one piece at a time. **Shop all clothing** opens the full catalog with category, color and price filters.
 2. Select the center photo to see the featured piece’s details. Choose **Add to bag** and sign in or create an account.
 3. Open **Bag**, change the quantity, then use the shipping-address link to save an address in your profile.
 4. Return to **Bag** and choose **Place order**. The receipt shows what you bought, the quantity, and the total. Use **Copy number** to copy the order number.
