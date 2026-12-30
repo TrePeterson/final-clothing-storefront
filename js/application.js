@@ -247,8 +247,7 @@ document.addEventListener("submit", async event => {
     }
 });
 
-// Measure the stationary control and tilt its inner face, so the hit area stays
-// put while the shopper moves the mouse toward an edge.
+// Measure a stationary panel so its tilt never changes the pointer coordinates.
 const panelMotion = matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
 let hoveredPanel;
 let panelFrame = 0;
@@ -277,19 +276,20 @@ function aimPanel() {
     hoveredPanel.setAttribute("data-panel-active", "");
 }
 
-main.addEventListener("pointermove", event => {
+document.addEventListener("pointermove", event => {
     if (!panelMotion.matches || event.pointerType !== "mouse" || event.buttons) { releasePanel(); return; }
-    const panel = event.target.closest(".product, .drop-card");
+    const panel = event.target.closest(".product, .drop-card, .hero, .masthead");
     if (panel !== hoveredPanel) { releasePanel(); hoveredPanel = panel; }
     if (!panel) return;
     panelPointerX = event.clientX;
     panelPointerY = event.clientY;
     if (!panelFrame) panelFrame = requestAnimationFrame(aimPanel);
 }, {passive: true});
-main.addEventListener("pointerout", event => {
+document.addEventListener("pointerout", event => {
     if (hoveredPanel && !hoveredPanel.contains(event.relatedTarget)) releasePanel();
 });
-main.addEventListener("pointerdown", releasePanel);
+document.addEventListener("pointerdown", releasePanel);
+document.addEventListener("pointercancel", releasePanel);
 document.addEventListener("keydown", releasePanel);
 document.addEventListener("scroll", releasePanel, {capture: true, passive: true});
 window.addEventListener("blur", releasePanel);

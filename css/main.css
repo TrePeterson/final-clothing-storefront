@@ -34,8 +34,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-header { position: sticky; top: 0; z-index: 4; padding: 12px 0; pointer-events: none; }
 .masthead, .foot, .section-heading, .product-label, .detail-bottom, .total, .dialog-top, .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .masthead {
+    position: relative; isolation: isolate; border-radius: var(--pill);
     min-height: 62px; padding: 8px clamp(12px,2.1vw,30px); pointer-events: auto;
-    background: #101a2bf0; border: 1px solid #40526b; border-radius: var(--pill);
+}
+.nav-face {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: #101a2bf0; border: 1px solid #40526b; border-radius: inherit;
     box-shadow: 0 9px 30px #03071048; backdrop-filter: blur(16px);
 }
 .wordmark { display: inline-flex; align-items: center; font-weight: 900; text-decoration: none; letter-spacing: -.065em; font-size: clamp(23px, 2.6vw, 39px); white-space: nowrap; line-height: 1; }
@@ -48,9 +52,10 @@ nav a:hover, .quiet:hover, .back:hover, .text-link:hover { text-decoration: unde
 .quiet, .text-link, .product-label button { border: 0; padding: 0; background: none; }
 .bag-link { display: flex; align-items: center; gap: 8px; border: 1px solid #586a82; border-radius: var(--pill); padding: 9px 15px; background: #1d2a40; }
 #bag-count { color: var(--paper); background: var(--orange); border-radius: 50%; min-width: 19px; text-align: center; padding: 2px 4px; font-size: 12px; }
-.hero { position: relative; isolation: isolate; overflow: hidden; width: min(100% - 9vw,1480px); margin: 6px auto 0; border-radius: clamp(22px,3vw,44px); border: 1px solid #43526a; background: #080b12; box-shadow: 0 18px 54px #02071350; }
+.hero { position: relative; isolation: isolate; width: min(100% - 9vw,1480px); margin: 6px auto 0; border-radius: clamp(22px,3vw,44px); }
+.hero-face { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; border-radius: inherit; border: 1px solid #43526a; background: #080b12; box-shadow: 0 18px 54px #02071350; }
 .campaign-art { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 79%; height: 100%; object-fit: cover; object-position: 58% 45%; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#080b12 3%,#080b12 18%,rgba(8,11,18,.97) 24%,rgba(8,11,18,.62) 36%,transparent 53%); }
+.hero-face::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#080b12 3%,#080b12 18%,rgba(8,11,18,.97) 24%,rgba(8,11,18,.62) 36%,transparent 53%); }
 .hero-inner { padding-inline: clamp(24px,4.5vw,76px); min-height: clamp(390px,34vw,560px); display: flex; align-items: center; }
 .hero-copy { padding: 40px 0 47px; display: flex; flex-direction: column; align-items: flex-start; }
 .eyebrow, .meta { text-transform: uppercase; font-size: .7rem; letter-spacing: .13em; font-weight: 750; }
@@ -260,20 +265,35 @@ dialog::backdrop { background: #060b17bd; backdrop-filter: blur(5px); }
     .flash-button:hover span, .photo:hover .photo-open { transform: rotate(10deg); }
 }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .product-panel, .drop-card-face {
+    .product-panel, .drop-card-face, .hero-face, .nav-face {
         transition: transform 290ms cubic-bezier(.2,.8,.22,1), box-shadow 220ms ease;
     }
-    .product[data-panel-active] .product-panel, .drop-card[data-panel-active] .drop-card-face {
-        transform: perspective(780px) translateY(-3px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    /* Wide panels need less yaw so their edges stay close to the controls. */
+    .hero-face {
+        --panel-depth: 1700px; --pitch: .58; --yaw: .38;
+        --panel-glare: radial-gradient(ellipse 340px 190px at var(--light-x,50%) var(--light-y,50%),#ffdc9e30,transparent);
+    }
+    .nav-face {
+        --panel-depth: 1600px; --pitch: .8; --yaw: .23; --lift: -1px;
+        --panel-glare: radial-gradient(ellipse 200px 75px at var(--light-x,50%) var(--light-y,50%),#ffe8b739,transparent);
+    }
+    [data-panel-active] > :is(.product-panel, .drop-card-face, .hero-face, .nav-face) {
+        transform: perspective(var(--panel-depth,780px)) translateY(var(--lift,-3px))
+            rotateX(calc(var(--tilt-x) * var(--pitch,1))) rotateY(calc(var(--tilt-y) * var(--yaw,1)));
         transition-duration: 110ms, 170ms;
         box-shadow: 0 12px 26px #03081070;
     }
-    .product-panel::after, .drop-card-face::after {
+    .campaign-art { transition: transform 320ms ease-out; }
+    .hero[data-panel-active] .campaign-art {
+        transform: scale(1.025) translate(calc((var(--light-x) - 50%) * .014), calc((var(--light-y) - 50%) * .018));
+        transition-duration: 150ms;
+    }
+    :is(.product-panel, .drop-card-face, .hero-face, .nav-face)::after {
         content: ""; position: absolute; inset: 0; border-radius: inherit;
         pointer-events: none; opacity: 0; transition: opacity 220ms ease;
-        background: radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%),#ffe9b924,transparent 62%);
+        background: var(--panel-glare, radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%),#ffe9b924,transparent 62%));
     }
-    [data-panel-active] > .product-panel::after, [data-panel-active] > .drop-card-face::after { opacity: 1; }
+    [data-panel-active] > :is(.product-panel, .drop-card-face, .hero-face, .nav-face)::after { opacity: 1; }
 }
 
 @media (max-width: 850px) {
@@ -283,7 +303,7 @@ dialog::backdrop { background: #060b17bd; backdrop-filter: blur(5px); }
 @media (max-width: 620px) {
     .hero-inner { min-height: 410px; align-items: flex-end; }
     .campaign-art { inset: 0 0 auto auto; width: 100%; height: 79%; object-position: 63% 35%; mask-image: linear-gradient(#000 65%,transparent); }
-    .hero::before { background: linear-gradient(0deg,#080b12 8%,rgba(8,11,18,.95) 24%,rgba(8,11,18,.6) 43%,transparent 66%); }
+    .hero-face::before { background: linear-gradient(0deg,#080b12 8%,rgba(8,11,18,.95) 24%,rgba(8,11,18,.6) 43%,transparent 66%); }
     .hero-copy { padding: 0 0 25px; }
     .hero h1 { font-size: clamp(50px,13vw,73px); }
     .hero h1 em { display: inline; }
